@@ -37,89 +37,16 @@ ll fact(ll n)
     return n * fact(n - 1);
 }
 
-pll calc(ll a, ll b, ll c, ll k)
-{
-    ll aa = k / 2 + k % 2;
-    ll res = aa * a;
-    ll res2 = (k - aa) * b;
-    ll res3 = (k - aa) * c;
 
-    return {res + res2, res + res3};
-}
-ll calc2(ll a, ll b, ll c, ll k)
-{
-    ll aa = k / 2 + k % 2;
-    ll res = aa * a;
-    if (k - aa <= 1)
-        return 0;
-    ll res2 = ((k - aa) / 2) * b;
-    ll res3 = ((k - aa) / 2) * c;
-
-    return res + res2 + res3;
-}
 void solve()
 {
     ll a, b, c, i, j, k, m, n, o, x, y, z;
-    cin >> n >> k;
+    cin >> x >> k;
 
-    if(n == 3 and k == 1 || n == 4 and k == 2 || n == 5 and k == 2 || n == 6 and k == 3){
-        cout << "YES";
-        return;
-    }
-    pll pr = calc(1, 2, 3, k);
-    if (pr.ft == n)
-    {
-        cout << "YES";
-        return;
-    }
-    if (pr.sd == n)
-    {
-        cout << "YES";
-        return;
-    }
-    pll prr = calc(2, 1, 3, k);
-    if (prr.ft == n)
-    {
-        cout << "YES";
-        return;
-    }
-    if (prr.sd == n)
-    {
-        cout << "YES";
-        return;
-    }
-    pll prrr = calc(3, 1, 2, k);
-    if (prrr.ft == n)
-    {
-        cout << "YES";
-        return;
-    }
-    if (prrr.sd == n)
-    {
-        cout << "YES";
-        return;
-    }
+    ll l = k + k / 2;
+    ll r = 2*k + (k+1) / 2;
 
-    ll rr = calc2(1, 2, 3, k);
-    if (rr == n)
-    {
-        cout << "YES";
-        return;
-    }
-    ll rrr = calc2(2, 1, 3, k);
-    if (rrr == n)
-    {
-        cout << "YES";
-        return;
-    }
-    ll rrrr = calc2(3, 1, 2, k);
-    if (rrrr == n)
-    {
-        cout << "YES";
-        return;
-    }
-
-    cout << "NO";
+    cout << ((l <= x && x <= r) ? "YES":"NO");
 }
 int main()
 {

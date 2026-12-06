@@ -1,0 +1,80 @@
+#pragma GCC optimize("Ofast")
+#include <bits/stdc++.h>
+
+using namespace std;
+#define ft first
+#define sd second
+#define pb(x) push_back(x)
+#define ph(x) push(x)
+#define pp() pop()
+#define sz() size()
+#define all(x) (x).begin(), (x).end()
+#define input(arr)       \
+    for (auto &it : arr) \
+    cin >> it
+#define forr(k, n) for (int i = k; i < n; i++) // k = start,  n = end
+#define forrr(k, n) for (int i = k; i >= n; i--)
+typedef long long ll;
+typedef vector<int> vi;
+typedef vector<vi> vvi;
+typedef vector<ll> vll;
+typedef vector<vll> vvll;
+typedef pair<int, int> pii;
+typedef pair<ll, ll> pll;
+
+const ll inf = (ll)1e18;
+const ll N = (ll)3e5 + 5;
+const ll mod = (ll)1e9 + 7;
+
+#define ASHRAFUL                  \
+    ios_base::sync_with_stdio(0); \
+    cin.tie(0), cout.tie(0);
+
+ll fact(ll n)
+{
+    if (n == 0)
+        return 1;
+    return n * fact(n - 1);
+}
+
+void solve()
+{
+    int a, b, c, i, j, k, m, n, o, x, y, z;
+    cin >> n;
+    string ss;
+    cin >> ss;
+    bool flg = false;
+    vi arr(n);
+    for (int i = 0; i < n; i++)
+    {
+        if (ss[i] == '1')
+            arr[i] = 1;       
+    }
+
+    if(arr[0] || arr[n-1])flg=true;
+    for(int i = 1; i+1 < n; i++){
+        if(arr[i]&&arr[i+1])flg=true;
+    }
+    if (flg)
+    {
+        cout << "YES";
+    }
+    else
+        cout << "NO";
+}
+int main()
+{
+    ASHRAFUL
+
+    int T = 1;
+    cin >> T;
+    while (T--)
+    {
+        solve(), cout << "\n";
+    }
+
+    return 0;
+}
+
+// Coded by Ashraful Islam @ml.ashraful37
+// https://codeforces.com/problemset/problem/2030/C
