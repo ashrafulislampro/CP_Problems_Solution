@@ -1,49 +1,28 @@
 #include <bits/stdc++.h>
 using namespace std;
-
-void solve()
-{
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> a(n);
-
-    for (int i = 0; i < n; i++)
-    {
-        cin >> a[i];
-    }
-
-    sort(a.begin(), a.end());
-
-    int ans = k;
-
-    for (int i = 0; i < n; i++)
-    {
-        k -= a[i];
-        n--;
-
-        if (k > a[i] * n)
-        {
-            ans++;
-        }
-    }
-
-    cout << ans << '\n';
-}
-
+#define ll long long
 int main()
 {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int t;
+    ll t;
     cin >> t;
-
     while (t--)
     {
-        solve();
+        ll n, k;
+        cin >> n >> k;
+        ll a[n + 1];
+        a[0] = 0;
+        for (ll i = 1; i <= n; i++)
+            cin >> a[i];
+        sort(a, a + n + 1);
+        ll i = 0, d = k;
+        while (k > 0)
+        {
+            long long temp = (n - i) * (a[i + 1] - a[i]);
+            k -= temp;
+            i++;
+        }
+        cout << (d + i - 1) << endl;
     }
-
     return 0;
 }
 // https://codeforces.com/contest/2024/problem/B
