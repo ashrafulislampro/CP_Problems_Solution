@@ -61,33 +61,34 @@ void dbg(vll &arr)
 }
 void solve()
 {
-    ll a, b, c, i, j, k, m, n, o, x, y, z;
-    cin >> n >> m;
-    vll arr(n);
-    input(arr);
-    sort(all(arr));
-
-    ll mx = 0, sum = 0;
-    for (int l = 0, r = 0; r < n;)
+    int a, b, c, i, j, k, m, n, o, x, y, z;
+    cin >> n;
+    vi brr(n + 1), arr;
+    brr[0] = 0;
+    for (int i = 1; i < n; i++)
     {
-        if (arr[r] - arr[l] <= 1 && arr[r] <= m)
-        {
-            sum += arr[r];
-        }
-        else if(arr[r] <= m)
-        {
-            sum += arr[r];
-            while ((arr[r] - arr[l]) > 1)
-            {
-                sum -= arr[l];
-                l++;
-            }
-        }
-        mx = max(mx, sum);
-        r++;
+        cin >> brr[i];
     }
-   
-        cout << (mx > m ? m : mx);
+    brr[n] = 0;
+
+    for (int i = 1; i <= n; i++)
+    {
+        arr.push_back(brr[i - 1] | brr[i]);
+    }
+    for (int i = 0; i + 1 < n; i++)
+    {
+        if (brr[i + 1] != (arr[i] & arr[i + 1]))
+        {
+
+            cout << -1;
+            return;
+        }
+    }
+
+    for (auto it : arr)
+    {
+        cout << it << ' ';
+    }
 }
 int main()
 {
@@ -103,4 +104,4 @@ int main()
     return 0;
 }
 // Coded by Ashraful Islam @ml.ashraful37
-// https://codeforces.com/problemset/problem/1995/B1
+// https://codeforces.com/problemset/problem/1991/B
