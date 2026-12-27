@@ -53,23 +53,23 @@ void dbg(vll &arr)
 }
 void solve()
 {
-    ll a, b, c, i, j, k, m, n, o, x, y, z;
-    cin >> n;
-    string s, ans = "abcdefghijklmnopqrstuvwxyz";
-    cin>>s;
-    map<char, int> frq;
-    for(int i = 0; i < n; i++){
-        char ch = s[i];
-        frq[ch]++;
+    ll a, b, c, i,s, j, k, m, n, o, x, y, z;
+    cin >> n>>s;
+
+    ll diff = s - n*(n+1)/2;
+    if(diff < 0){
+        cout<< -1;
+        return;
+    }
+    ll q = diff / n, r = diff % n;
+    for(i = 1; i <= n; i++){
+        if(i > 1)
+            cout<<' ';
+        cout<< i + q + (i > n - r);
     }
 
-    for(auto [key, val]: frq){
-        if(val == 1 || val% 2==1){
-            ans.erase(find(all(ans),key));
-        }
-    }
-    cout<<ans;
 
+    
 }
 int main()
 {

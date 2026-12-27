@@ -55,11 +55,13 @@ void solve()
 {
     ll a, b, c, i, j, k, m, n, o, x, y, z;
     cin >> a>>b>>c;
-
-    if(c < b - a){
+    x = abs(a - b);
+    if(c < x){
         cout<<0;
-    }else if(c == (b - a)){
-        cout<<(b-a)+1;
+    }else if(c == x){
+        cout<<x+1;
+    }else if(c > x && (c-x)%2 != 0){
+        cout<<0;
     }else{
         cout<<2;
     }
